@@ -70,6 +70,8 @@ C_SOURCES += $(sort $(shell find $(LIB_DIR)/crypto -name *.c))
 # libsecp256k1
 C_SOURCES += $(addprefix $(LIB_DIR)/secp256k1/src/,\
 	secp256k1.c \
+	precomputed_ecmult.c \
+	precomputed_ecmult_gen.c \
 	)
 # Bech32
 C_SOURCES += $(addprefix $(LIB_DIR)/bech32/,\
@@ -104,8 +106,8 @@ C_DEFS =  \
 PLATFORM_ID=\"$(TARGET_PLATFORM)\" \
 USE_HAL_DRIVER \
 STM32F469xx \
-HAVE_CONFIG_H \
-SECP256K1_BUILD \
+ECMULT_WINDOW_SIZE=4 \
+USE_EXTERNAL_DEFAULT_CALLBACKS \
 __BYTE_ORDER=1234 \
 CRC32_USE_LOOKUP_TABLE_SLICING_BY_8 \
 

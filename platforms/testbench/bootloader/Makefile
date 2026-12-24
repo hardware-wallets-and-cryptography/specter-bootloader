@@ -35,6 +35,8 @@ C_SOURCES += $(shell find $(LIB_DIR)/crypto -name *.c)
 # libsecp256k1
 C_SOURCES += $(addprefix $(LIB_DIR)/secp256k1/src/,\
 	secp256k1.c \
+	precomputed_ecmult.c \
+	precomputed_ecmult_gen.c \
 	)
 # Bech32
 C_SOURCES += $(addprefix $(LIB_DIR)/bech32/,\
@@ -52,6 +54,7 @@ C_INCLUDES =  \
 -I$(LIB_DIR)/crc32 \
 -I$(LIB_DIR)/crypto \
 -I$(LIB_DIR)/secp256k1 \
+-I$(LIB_DIR)/secp256k1/include \
 -I$(LIB_DIR)/secp256k1/src \
 -I$(LIB_DIR)/bech32
 
@@ -59,8 +62,8 @@ C_INCLUDES =  \
 C_DEFS =  \
 TESTBENCH_PROGRESS_NEWLINE \
 BL_NO_FATFS \
-HAVE_CONFIG_H \
-SECP256K1_BUILD \
+ECMULT_WINDOW_SIZE=4 \
+USE_EXTERNAL_DEFAULT_CALLBACKS \
 __BYTE_ORDER=1234 \
 CRC32_USE_LOOKUP_TABLE_SLICING_BY_8 \
 
