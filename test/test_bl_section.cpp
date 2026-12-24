@@ -637,7 +637,7 @@ TEST_CASE("Get integer attribute") {
 
 TEST_CASE("Get string attribute") {
   SECTION("from reference header") {
-    const char buf_size = strlen(SECP256K1_SHA256) + 1U;
+    const size_t buf_size = sizeof(SECP256K1_SHA256);
     char buf[buf_size];
 
     REQUIRE(blsect_get_attr_str(&ref_header, bl_attr_algorithm, buf, buf_size));
